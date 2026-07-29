@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f3eb">
+    <meta
+      name="description"
+      content="Nói Nhé — Không cần hoàn hảo. Mình cứ bắt đầu nói."
+    >
+    <title>Nói Nhé — Luyện nói tiếng Anh</title>
+    <link rel="stylesheet" href="./css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Đi đến nội dung chính</a>
+
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#/" aria-label="Nói Nhé — Trang chủ">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <path d="M7 9.5A5.5 5.5 0 0 1 12.5 4h15A5.5 5.5 0 0 1 33 9.5v12a5.5 5.5 0 0 1-5.5 5.5H20l-7.2 6.2V27h-.3A5.5 5.5 0 0 1 7 21.5z"/>
+              <path class="brand__spark" d="m18.2 11.6 1.5 3.1 3.4.5-2.4 2.4.6 3.4-3.1-1.6-3 1.6.5-3.4-2.4-2.4 3.4-.5z"/>
+            </svg>
+          </span>
+          <span>
+            <strong>Nói Nhé</strong>
+            <small>English, từng chút một</small>
+          </span>
+        </a>
+        <button class="icon-button" id="privacy-button" type="button" aria-label="Xem thông tin riêng tư">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 3 5 6v5c0 4.5 2.8 8.6 7 10 4.2-1.4 7-5.5 7-10V6z"/>
+            <path d="M9.5 12.2 11 13.7l3.6-3.8"/>
+          </svg>
+        </button>
+      </header>
+
+      <main id="main-content" tabindex="-1"></main>
+
+      <nav class="bottom-nav" aria-label="Điều hướng chính">
+        <a href="#/" data-nav="home">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+          <span>Trang chủ</span>
+        </a>
+        <a href="#/lessons" data-nav="lessons">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1Z"/><path d="M7 16h12M8 8h7M8 11h5"/></svg>
+          <span>Bài học</span>
+        </a>
+        <a href="#/practice" data-nav="practice">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 14a5 5 0 1 1 4-8l6-2-1 6a5 5 0 1 1-5 6"/><path d="m9 12 6-6"/></svg>
+          <span>Luyện tập</span>
+        </a>
+        <a href="#/progress" data-nav="progress">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V9"/></svg>
+          <span>Tiến độ</span>
+        </a>
+      </nav>
+    </div>
+
+    <dialog class="modal" id="privacy-dialog">
+      <form method="dialog">
+        <div class="modal__icon" aria-hidden="true">✓</div>
+        <h2>Dữ liệu của bạn</h2>
+        <p>
+          Tiến độ chỉ được lưu trong trình duyệt trên thiết bị này. Dữ liệu không
+          tự động chuyển sang điện thoại hoặc máy tính khác.
+        </p>
+        <p>
+          Trang web không tải câu trả lời, bản ghi âm hay thông tin cá nhân của
+          bạn lên mạng.
+        </p>
+        <button class="button button--primary button--full" value="close">Mình hiểu rồi</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="live-region" aria-live="polite"></div>
+
+    <script src="./js/app.js" type="module"></script>
+  </body>
+</html>

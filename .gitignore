@@ -1,0 +1,16 @@
+# Learner and teacher data must never be committed.
+private-data/
+*.backup.json
+english-learning-backup-*.json
+*.webm
+*.wav
+*.mp3
+
+# Local tooling and editor files.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+

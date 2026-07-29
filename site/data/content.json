@@ -1,0 +1,235 @@
+{
+  "onboarding": {
+    "id": "onboarding",
+    "eyebrow": "Buổi bắt đầu",
+    "title": "Mình bắt đầu nhẹ nhàng nhé",
+    "duration": "30–40 phút",
+    "stages": [
+      {
+        "id": "welcome",
+        "type": "welcome",
+        "kicker": "Chào bạn",
+        "title": "Hôm nay không phải là một bài kiểm tra.",
+        "body": "Mục tiêu chỉ là tìm hiểu cách bạn dùng tiếng Anh và điều gì giúp bạn cảm thấy thoải mái hơn khi nói.",
+        "english": "You do not need perfect English. Just try to share your idea."
+      },
+      {
+        "id": "warmup",
+        "type": "prompt",
+        "kicker": "Làm nóng",
+        "title": "Hôm nay của bạn thế nào?",
+        "english": "How was your day?",
+        "support": [
+          "It was good because...",
+          "Today was a little busy.",
+          "The best part was..."
+        ],
+        "fieldLabel": "Ghi lại vài từ để nhớ (không bắt buộc)",
+        "placeholder": "Ví dụ: busy, coffee, met a friend..."
+      },
+      {
+        "id": "goals",
+        "type": "choice",
+        "kicker": "Mục tiêu của bạn",
+        "title": "Bạn muốn dùng tiếng Anh trong tình huống nào?",
+        "description": "Bạn có thể chọn nhiều câu trả lời.",
+        "multiple": true,
+        "options": [
+          {"value": "daily", "icon": "💬", "label": "Trò chuyện hằng ngày"},
+          {"value": "travel", "icon": "🧳", "label": "Đi du lịch"},
+          {"value": "work", "icon": "💻", "label": "Công việc hoặc học tập"},
+          {"value": "media", "icon": "🎬", "label": "Hiểu phim và video"},
+          {"value": "people", "icon": "🌿", "label": "Làm quen người mới"}
+        ]
+      },
+      {
+        "id": "blockers",
+        "type": "choice",
+        "kicker": "Điều làm bạn ngập ngừng",
+        "title": "Khi nói tiếng Anh, điều gì khó nhất?",
+        "description": "Không có câu trả lời đúng hay sai.",
+        "multiple": true,
+        "options": [
+          {"value": "grammar", "icon": "✎", "label": "Sợ sai ngữ pháp"},
+          {"value": "words", "icon": "Aa", "label": "Không nhớ từ"},
+          {"value": "speed", "icon": "…", "label": "Cần nhiều thời gian suy nghĩ"},
+          {"value": "pronunciation", "icon": "◖", "label": "Lo về phát âm"},
+          {"value": "continue", "icon": "↗", "label": "Không biết nói tiếp thế nào"}
+        ]
+      },
+      {
+        "id": "speaking",
+        "type": "speaking",
+        "kicker": "Thử nói một chút",
+        "title": "Hãy nói về một món ăn bạn thích.",
+        "english": "Talk about a food you like.",
+        "durationSeconds": 60,
+        "support": {
+          "keywords": ["name", "taste", "place", "with whom", "why you like it"],
+          "questions": [
+            "What is the food called?",
+            "What does it taste like?",
+            "Where do you usually eat it?",
+            "Why do you like it?"
+          ],
+          "starters": [
+            "One food I really like is...",
+            "It tastes...",
+            "I usually eat it...",
+            "I like it because..."
+          ]
+        }
+      },
+      {
+        "id": "roleplay",
+        "type": "roleplay",
+        "kicker": "Tình huống thực tế",
+        "title": "Gặp một người tại quán cà phê",
+        "description": "Hãy thử chào hỏi, giới thiệu bản thân, hỏi một câu và kết thúc cuộc trò chuyện.",
+        "lines": [
+          {"speaker": "Bạn", "text": "Hello, my name is..."},
+          {"speaker": "Người bạn mới", "text": "Nice to meet you. What do you like to do?"},
+          {"speaker": "Bạn", "text": "In my free time, I usually..."},
+          {"speaker": "Bạn", "text": "How about you?"},
+          {"speaker": "Bạn", "text": "It was nice talking with you."}
+        ]
+      },
+      {
+        "id": "preferences",
+        "type": "choice",
+        "kicker": "Cách học phù hợp",
+        "title": "Bạn muốn được góp ý như thế nào?",
+        "description": "Bạn có thể thay đổi lựa chọn này bất cứ lúc nào.",
+        "multiple": false,
+        "options": [
+          {"value": "after", "icon": "✓", "label": "Để mình nói xong rồi góp ý"},
+          {"value": "meaning", "icon": "◎", "label": "Chỉ sửa khi ý chưa rõ"},
+          {"value": "now", "icon": "↯", "label": "Sửa ngay khi mình nói"},
+          {"value": "depends", "icon": "↔", "label": "Tùy hoạt động"}
+        ]
+      },
+      {
+        "id": "reflection",
+        "type": "reflection",
+        "kicker": "Nhìn lại",
+        "title": "Bạn cảm thấy thế nào sau buổi hôm nay?",
+        "options": [
+          {"value": "better", "emoji": "😊", "label": "Thoải mái hơn"},
+          {"value": "same", "emoji": "🙂", "label": "Gần như lúc đầu"},
+          {"value": "nervous", "emoji": "😅", "label": "Vẫn hơi lo"},
+          {"value": "different", "emoji": "🤔", "label": "Muốn thử cách khác"}
+        ]
+      },
+      {
+        "id": "summary",
+        "type": "summary",
+        "kicker": "Hoàn thành",
+        "title": "Bạn đã bắt đầu rồi!",
+        "body": "Hôm nay bạn đã chia sẻ ý tưởng, thử một tình huống thực tế và chọn cách học phù hợp với mình.",
+        "next": "Tiếp theo: Bài 1 — Giới thiệu bản thân"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "lesson-001",
+      "number": "Bài 1",
+      "title": "Giới thiệu bản thân",
+      "englishTitle": "Introduce yourself naturally",
+      "description": "Nói về bản thân bằng bốn ý được kết nối.",
+      "duration": "15–20 phút",
+      "status": "available",
+      "color": "coral",
+      "objective": "Give a one-minute introduction using four connected ideas.",
+      "phrases": [
+        {
+          "pattern": "I am currently...",
+          "example": "I am currently working as a designer.",
+          "vi": "Hiện tại mình đang..."
+        },
+        {
+          "pattern": "In my free time, I usually...",
+          "example": "In my free time, I usually watch movies.",
+          "vi": "Khi rảnh, mình thường..."
+        },
+        {
+          "pattern": "I am interested in...",
+          "example": "I am interested in photography.",
+          "vi": "Mình quan tâm đến..."
+        },
+        {
+          "pattern": "Recently, I have been...",
+          "example": "Recently, I have been learning to cook.",
+          "vi": "Gần đây, mình đang..."
+        },
+        {
+          "pattern": "One thing I want to improve is...",
+          "example": "One thing I want to improve is my English.",
+          "vi": "Một điều mình muốn cải thiện là..."
+        }
+      ],
+      "questions": [
+        "What do you do?",
+        "What do you enjoy after work or school?",
+        "What are you learning recently?",
+        "What is one goal you have?"
+      ]
+    },
+    {
+      "id": "lesson-002",
+      "number": "Bài 2",
+      "title": "Kể về một ngày của bạn",
+      "englishTitle": "Talk about your day",
+      "description": "Kết nối các hoạt động bằng những câu ngắn.",
+      "duration": "15–20 phút",
+      "status": "planned",
+      "color": "blue"
+    },
+    {
+      "id": "lesson-003",
+      "number": "Bài 3",
+      "title": "Hỏi để trò chuyện lâu hơn",
+      "englishTitle": "Ask follow-up questions",
+      "description": "Phản hồi và hỏi thêm một câu liên quan.",
+      "duration": "15–20 phút",
+      "status": "planned",
+      "color": "green"
+    },
+    {
+      "id": "lesson-004",
+      "number": "Bài 4",
+      "title": "Đồ ăn và quán cà phê",
+      "englishTitle": "Food and cafés",
+      "description": "Nói về sở thích và gọi món đơn giản.",
+      "duration": "15–20 phút",
+      "status": "planned",
+      "color": "gold"
+    }
+  ],
+  "practicePrompts": [
+    {
+      "id": "practice-01",
+      "vi": "Hôm nay của bạn thế nào?",
+      "en": "How was your day?",
+      "hint": "Today was... because..."
+    },
+    {
+      "id": "practice-02",
+      "vi": "Cuối tuần này bạn muốn làm gì?",
+      "en": "What would you like to do this weekend?",
+      "hint": "This weekend, I would like to..."
+    },
+    {
+      "id": "practice-03",
+      "vi": "Hãy kể về một bộ phim bạn thích.",
+      "en": "Tell me about a movie you like.",
+      "hint": "One movie I like is... I like it because..."
+    },
+    {
+      "id": "practice-04",
+      "vi": "Gần đây bạn đang học điều gì?",
+      "en": "What have you been learning recently?",
+      "hint": "Recently, I have been learning..."
+    }
+  ]
+}
