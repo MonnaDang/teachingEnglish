@@ -206,6 +206,217 @@
       "color": "gold"
     }
   ],
+  "reviews": [
+    {
+      "id": "lesson-001-review",
+      "lessonId": "lesson-001",
+      "eyebrow": "Ôn tập Bài 1",
+      "title": "Giới thiệu bản thân",
+      "description": "Ôn lại những câu hỏi và cách nói mình đã dùng trong buổi đầu tiên.",
+      "duration": "10–15 phút",
+      "questions": [
+        {
+          "question": "What is your name?",
+          "starter": "My name is [your name].",
+          "optional": false
+        },
+        {
+          "question": "How old are you?",
+          "starter": "I'm [your age] years old.",
+          "optional": true
+        },
+        {
+          "question": "What do you do for a living?",
+          "starter": "I'm currently working as a freelancer.",
+          "optional": false
+        },
+        {
+          "question": "What do you do in your free time?",
+          "starter": "In my free time, I usually...",
+          "optional": false
+        }
+      ],
+      "phrases": [
+        {
+          "id": "day-one-002",
+          "category": "Công việc",
+          "phrase": "I'm currently working as a freelancer.",
+          "meaningVi": "Hiện tại mình đang làm việc tự do.",
+          "example": "I'm currently working as a freelancer.",
+          "practicePromptVi": "Hãy nói một câu về công việc hoặc việc học hiện tại."
+        },
+        {
+          "id": "day-one-003",
+          "category": "Thời gian rảnh",
+          "phrase": "In my free time, I usually...",
+          "meaningVi": "Khi rảnh, mình thường...",
+          "example": "In my free time, I usually practise kendo.",
+          "practicePromptVi": "Hãy hoàn thành câu bằng một hoạt động bạn thường làm."
+        },
+        {
+          "id": "day-one-004",
+          "category": "Sở thích",
+          "phrase": "I enjoy + V-ing",
+          "meaningVi": "Mình thích làm một hoạt động.",
+          "example": "I enjoy practising kendo and playing the guitar.",
+          "practicePromptVi": "Hãy nói một hoạt động bạn thích."
+        },
+        {
+          "id": "day-one-investing",
+          "category": "Điều quan tâm",
+          "phrase": "I'm interested in learning about investing.",
+          "meaningVi": "Mình quan tâm đến việc tìm hiểu về đầu tư.",
+          "example": "I'm interested in learning about investing.",
+          "practicePromptVi": "Hãy nói một chủ đề bạn muốn tìm hiểu thêm."
+        },
+        {
+          "id": "day-one-006",
+          "category": "Gần đây",
+          "phrase": "Recently, I've been...",
+          "meaningVi": "Gần đây, mình đang...",
+          "example": "Recently, I've been learning English and Chinese.",
+          "practicePromptVi": "Hãy nói một điều bạn đang học gần đây."
+        },
+        {
+          "id": "day-one-focus",
+          "category": "Mục tiêu",
+          "phrase": "I'm focusing on improving myself.",
+          "meaningVi": "Mình đang tập trung cải thiện bản thân.",
+          "example": "I'm focusing on improving myself by learning English and Chinese.",
+          "practicePromptVi": "Hãy nói một điều bạn đang làm để cải thiện bản thân."
+        },
+        {
+          "id": "day-one-kendo",
+          "category": "Nêu lý do",
+          "phrase": "I practise kendo to improve my health.",
+          "meaningVi": "Mình tập kendo để cải thiện sức khỏe.",
+          "example": "It helps improve my health and makes me feel better.",
+          "practicePromptVi": "Hãy thêm một lý do bằng “to” hoặc “because”."
+        },
+        {
+          "id": "day-one-photo",
+          "category": "Kỷ niệm",
+          "phrase": "I take photos to capture memories.",
+          "meaningVi": "Mình chụp ảnh để lưu giữ kỷ niệm.",
+          "example": "I enjoy visiting art museums and pagodas and taking photos to capture memories.",
+          "practicePromptVi": "Hãy nói bạn thích chụp ảnh ở đâu."
+        }
+      ],
+      "buildIdeas": [
+        {
+          "id": "name",
+          "label": "Tên",
+          "starter": "My name is..."
+        },
+        {
+          "id": "work",
+          "label": "Công việc",
+          "starter": "I'm currently working as..."
+        },
+        {
+          "id": "free-time",
+          "label": "Thời gian rảnh",
+          "starter": "In my free time, I usually..."
+        },
+        {
+          "id": "interest",
+          "label": "Điều quan tâm",
+          "starter": "I'm interested in..."
+        },
+        {
+          "id": "learning",
+          "label": "Điều đang học",
+          "starter": "Recently, I've been..."
+        },
+        {
+          "id": "goal",
+          "label": "Mục tiêu",
+          "starter": "I'm focusing on..."
+        }
+      ],
+      "speakingSupport": {
+        "keywords": [
+          "name",
+          "work",
+          "free time",
+          "interests",
+          "learning",
+          "goal"
+        ],
+        "starters": [
+          "My name is...",
+          "I'm currently...",
+          "In my free time...",
+          "I'm interested in...",
+          "Recently, I've been...",
+          "I'm focusing on..."
+        ]
+      },
+      "conversationPhrases": [
+        {
+          "label": "Thêm một ý",
+          "phrase": "I also..."
+        },
+        {
+          "label": "Kết thúc câu trả lời",
+          "phrase": "No, that's it."
+        },
+        {
+          "label": "Khi chưa nghe rõ",
+          "phrase": "I can't hear you clearly. Could you say that again?"
+        },
+        {
+          "label": "Xin nói chậm hơn",
+          "phrase": "Could you speak a little more slowly?"
+        },
+        {
+          "label": "Hỏi lại người đối diện",
+          "phrase": "How about you?"
+        }
+      ],
+      "reflectionOptions": [
+        {
+          "id": "questions",
+          "label": "Mình trả lời được các câu hỏi cơ bản."
+        },
+        {
+          "id": "phrases",
+          "label": "Mình dùng được ít nhất ba cụm từ."
+        },
+        {
+          "id": "connect",
+          "label": "Mình nối được các ý bằng “and” hoặc “because”."
+        },
+        {
+          "id": "repair",
+          "label": "Mình biết cách xin người nghe lặp lại."
+        },
+        {
+          "id": "support",
+          "label": "Mình vẫn cần từ khóa hoặc câu mở đầu."
+        },
+        {
+          "id": "retry",
+          "label": "Mình muốn thử nói lại một lần nữa."
+        }
+      ],
+      "fullExample": {
+        "title": "Bài giới thiệu hoàn chỉnh",
+        "description": "Đây là một cách kết nối các ý. Bạn có thể thay đổi hoặc bỏ bớt để giống mình hơn.",
+        "sentences": [
+          "Hello, my name is [your name], and I'm [your age] years old.",
+          "I'm currently working as a freelancer.",
+          "In my free time, I usually practise kendo, play the guitar, or go out for dinner with my friends.",
+          "I enjoy practising kendo because it helps improve my health and makes me feel better.",
+          "I'm also interested in learning about investing.",
+          "Recently, I've been learning English and Chinese because I'm focusing on improving myself.",
+          "I also enjoy visiting art museums and pagodas, and I take photos to capture memories.",
+          "That's a little about me. How about you?"
+        ],
+        "tip": "Không cần ghi nhớ nguyên bài. Hãy chọn bốn hoặc năm câu phù hợp với bạn."
+      }
+    }
+  ],
   "practicePrompts": [
     {
       "id": "practice-01",

@@ -36,6 +36,9 @@ learning into an examination.
    GitHub Pages architecture, data boundaries, local storage, and security.
 4. [`04_delivery_plan_and_acceptance_tests.md`](04_delivery_plan_and_acceptance_tests.md)  
    Release sequence, definition of done, and test checklist.
+5. [`05_onboarding_and_lesson_1_content.md`](05_onboarding_and_lesson_1_content.md)
+   Implementation-ready copy, stage IDs, interactions, saved fields, and
+   acceptance checks for “Buổi bắt đầu” and “Bài 1 — Giới thiệu bản thân”.
 
 ## Resolved Decisions
 

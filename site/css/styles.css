@@ -992,11 +992,233 @@ h3 {
 
 .practice-card {
   min-height: 330px;
+  margin-top: 16px;
   padding: clamp(25px, 7vw, 45px);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface-strong);
   box-shadow: var(--shadow-md);
+}
+
+.review-entry-card {
+  margin-bottom: 16px;
+}
+
+.review-stage .activity-card__content {
+  max-width: 660px;
+}
+
+.review-question-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.review-question {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 17px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffefa;
+}
+
+.review-question__number {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 850;
+}
+
+.review-question h2 {
+  margin: 2px 0 7px;
+  font-size: 1.13rem;
+}
+
+.review-question .support-box {
+  margin-bottom: 0;
+}
+
+.review-phrase-card {
+  padding-bottom: 20px;
+}
+
+.review-phrase-card h2 {
+  margin: 8px 0 14px;
+  padding-right: 8px;
+  color: #392d71;
+  font-size: 1.18rem;
+}
+
+.phrase-category {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.review-meaning-toggle {
+  margin-bottom: 12px;
+}
+
+.review-meaning {
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: 13px;
+  background: #f7f5f0;
+}
+
+.review-meaning p {
+  margin-bottom: 7px;
+}
+
+.review-meaning small {
+  color: var(--muted);
+}
+
+.confidence-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.confidence-control legend {
+  width: 100%;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.confidence-control button {
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.confidence-control button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 750;
+}
+
+.review-build-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin: 23px 0;
+}
+
+.review-build-card {
+  display: flex;
+  min-height: 92px;
+  padding: 15px;
+  align-items: flex-start;
+  gap: 11px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fffefa;
+  cursor: pointer;
+}
+
+.review-build-card:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.review-build-card input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  accent-color: var(--primary);
+}
+
+.review-build-card strong,
+.review-build-card small {
+  display: block;
+}
+
+.review-build-card small {
+  margin-top: 5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.conversation-grid {
+  display: grid;
+  gap: 11px;
+  margin: 24px 0;
+}
+
+.conversation-card {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--blue-soft);
+}
+
+.conversation-card:nth-child(even) {
+  background: var(--primary-soft);
+}
+
+.conversation-card small {
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.conversation-card p {
+  margin: 5px 0 0;
+  font-size: 1.04rem;
+  font-weight: 750;
+}
+
+.full-example {
+  margin: 26px 0;
+  padding: clamp(19px, 5vw, 27px);
+  border: 1px solid #d6cffa;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffefa, #f7f3ff);
+}
+
+.full-example h2 {
+  margin-bottom: 7px;
+}
+
+.full-example > p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.full-example__speech {
+  margin-top: 17px;
+  padding: 18px;
+  border-left: 4px solid var(--primary);
+  border-radius: 0 15px 15px 0;
+  background: white;
+}
+
+.full-example__speech p {
+  margin-bottom: 9px;
+  line-height: 1.55;
+}
+
+.full-example__speech p:last-child {
+  margin-bottom: 0;
 }
 
 .practice-card__number {
@@ -1216,7 +1438,8 @@ h3 {
 
   .card-grid--two,
   .choice-grid,
-  .stats-grid {
+  .stats-grid,
+  .review-build-grid {
     grid-template-columns: 1fr;
   }
 

@@ -11,11 +11,14 @@ const defaultState = {
     onboardingStage: 0,
     onboardingComplete: false,
     lessonSteps: {},
+    reviewSteps: {},
     completedLessonIds: [],
+    completedReviewIds: [],
     practiceCount: 0
   },
   answers: {
-    onboarding: {}
+    onboarding: {},
+    reviews: {}
   },
   phrases: {
     favorites: [],
@@ -84,11 +87,18 @@ function registerGlobalEvents() {
         .map((item) => item.value);
       saveState("Đã lưu phần nhìn lại.");
     }
+
+    const reviewCheck = event.target.closest("[data-review-check]");
+    if (reviewCheck) handleReviewCheck(reviewCheck);
   });
 }
 
 function validateContent(data) {
-  if (!data?.onboarding?.stages?.length || !Array.isArray(data.lessons)) {
+  if (
+    !data?.onboarding?.stages?.length ||
+    !Array.isArray(data.lessons) ||
+    !Array.isArray(data.reviews)
+  ) {
     throw new Error("Content data is missing required sections.");
   }
 }
@@ -102,6 +112,7 @@ function renderRoute() {
   else if (route.name === "lessons") renderLessons();
   else if (route.name === "onboarding") renderOnboarding();
   else if (route.name === "lesson") renderLesson(route.id);
+  else if (route.name === "review") renderReview(route.id);
   else if (route.name === "practice") renderPractice();
   else if (route.name === "progress") renderProgress();
   else main.innerHTML = renderError("Không tìm thấy trang", "Bạn có thể quay lại Trang chủ để tiếp tục.");
@@ -115,6 +126,7 @@ function parseRoute() {
   if (!path) return { name: "home" };
   const parts = path.split("/").filter(Boolean);
   if (parts[0] === "lesson" && parts[1]) return { name: "lesson", id: parts[1] };
+  if (parts[0] === "review" && parts[1]) return { name: "review", id: parts[1] };
   if (["lessons", "onboarding", "practice", "progress"].includes(parts[0])) {
     return { name: parts[0] };
   }
@@ -122,7 +134,11 @@ function parseRoute() {
 }
 
 function updateNavigation(routeName) {
-  const navName = routeName === "lesson" || routeName === "onboarding" ? "lessons" : routeName;
+  const navName = routeName === "lesson" || routeName === "onboarding"
+    ? "lessons"
+    : routeName === "review"
+      ? "practice"
+      : routeName;
   document.querySelectorAll("[data-nav]").forEach((link) => {
     if (link.dataset.nav === navName) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -131,9 +147,19 @@ function updateNavigation(routeName) {
 
 function renderHome() {
   const completedCount = state.progress.completedLessonIds.length;
+  const lessonOneComplete = state.progress.completedLessonIds.includes("lesson-001");
+  const reviewComplete = state.progress.completedReviewIds.includes("lesson-001-review");
   const onboardingLabel = state.progress.onboardingComplete ? "Xem lại" : "Bắt đầu nhẹ nhàng";
-  const mainCta = state.progress.onboardingComplete ? "#/lesson/lesson-001" : "#/onboarding";
-  const mainCtaLabel = state.progress.onboardingComplete ? "Tiếp tục Bài 1" : "Bắt đầu buổi đầu tiên";
+  const mainCta = !state.progress.onboardingComplete
+    ? "#/onboarding"
+    : lessonOneComplete && !reviewComplete
+      ? "#/review/lesson-001-review"
+      : "#/lesson/lesson-001";
+  const mainCtaLabel = !state.progress.onboardingComplete
+    ? "Bắt đầu buổi đầu tiên"
+    : lessonOneComplete && !reviewComplete
+      ? "Ôn tập Bài 1"
+      : "Tiếp tục Bài 1";
 
   main.innerHTML = `
     <section class="page">
@@ -197,6 +223,13 @@ function renderHome() {
               <p>1 phút · Không chấm điểm</p>
             </span>
           </a>
+          <a class="card session-card" href="#/review/lesson-001-review">
+            <span class="session-card__icon" aria-hidden="true">↻</span>
+            <span>
+              <h3>Ôn tập Bài 1</h3>
+              <p>10–15 phút · Cụm từ từ buổi đầu tiên</p>
+            </span>
+          </a>
         </div>
         <div class="notice">
           <span class="notice__icon" aria-hidden="true">✓</span>
@@ -254,6 +287,19 @@ function renderLessons() {
           <span class="pill">${state.progress.onboardingComplete ? "Có thể xem lại" : "Nên bắt đầu tại đây"}</span>
           <h3>Buổi bắt đầu</h3>
           <p>Làm quen, chọn mục tiêu và thử một đoạn hội thoại ngắn.</p>
+        </span>
+        <span class="session-card__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card session-card section" href="#/review/lesson-001-review">
+        <span class="session-card__icon" aria-hidden="true">↻</span>
+        <span>
+          <span class="pill">${
+            state.progress.completedReviewIds.includes("lesson-001-review")
+              ? "Đã ôn tập"
+              : "Ôn sau Bài 1"
+          }</span>
+          <h3>Ôn tập — Giới thiệu bản thân</h3>
+          <p>Ôn câu hỏi, cụm từ và thử giới thiệu bản thân trong một phút.</p>
         </span>
         <span class="session-card__arrow" aria-hidden="true">→</span>
       </a>
@@ -556,7 +602,8 @@ function renderLessonStep(lesson, step) {
     </p>
     <div class="english-prompt" lang="en">One small step forward.</div>
     <div class="button-row">
-      <a class="button button--primary" href="#/practice">Luyện thêm 1 phút</a>
+      <a class="button button--primary" href="#/review/lesson-001-review">Ôn tập Bài 1</a>
+      <a class="button button--secondary" href="#/practice">Luyện thêm 1 phút</a>
       <a class="button button--secondary" href="#/lessons">Xem bài tiếp theo</a>
     </div>`;
 }
@@ -581,9 +628,262 @@ function renderLessonActions(lesson, step) {
     </div>`;
 }
 
+function renderReview(id) {
+  const review = content.reviews.find((item) => item.id === id);
+  if (!review) {
+    main.innerHTML = renderError("Phần ôn tập chưa sẵn sàng", "Hãy quay lại trang Luyện tập để chọn hoạt động.");
+    return;
+  }
+
+  const totalSteps = 7;
+  const step = clamp(state.progress.reviewSteps[id] || 0, 0, totalSteps - 1);
+  const percent = ((step + 1) / totalSteps) * 100;
+
+  main.innerHTML = `
+    <section class="page lesson-stage">
+      ${renderLessonTopbar("#/practice", percent, `${step + 1}/${totalSteps}`)}
+      <article class="activity-card review-stage">
+        <div class="activity-card__content">
+          ${renderReviewStep(review, step)}
+          ${renderReviewActions(review, step, totalSteps)}
+        </div>
+      </article>
+    </section>
+  `;
+
+  if (step === 3) resetTimer(60);
+}
+
+function renderReviewStep(review, step) {
+  const reviewAnswers = state.answers.reviews[review.id] || {};
+
+  if (step === 0) {
+    return `
+      <p class="eyebrow">${escapeHtml(review.eyebrow)} · ${escapeHtml(review.duration)}</p>
+      <h1>${escapeHtml(review.title)}</h1>
+      <p class="lead">${escapeHtml(review.description)}</p>
+      <div class="notice">
+        <span class="notice__icon" aria-hidden="true">✦</span>
+        <span>Mỗi lần chỉ cần ôn vài cụm từ. Bạn có thể mở gợi ý bất cứ lúc nào.</span>
+      </div>
+      <div class="review-question-list">
+        ${review.questions.map((item, index) => `
+          <article class="review-question">
+            <span class="review-question__number" aria-hidden="true">${index + 1}</span>
+            <div>
+              <h2 lang="en">${escapeHtml(item.question)}</h2>
+              ${item.optional ? '<span class="pill">Không bắt buộc</span>' : ""}
+              ${renderHint([item.starter])}
+            </div>
+          </article>
+        `).join("")}
+      </div>`;
+  }
+
+  if (step === 1) {
+    return `
+      <p class="eyebrow">Cụm từ từ buổi đầu tiên</p>
+      <h1>Hôm nay mình ôn 5 cụm từ nhé</h1>
+      <p class="lead">Mở nghĩa khi cần và chọn cảm giác của bạn với từng cụm từ.</p>
+      <div class="phrase-list review-phrase-list">
+        ${review.phrases.slice(0, 5).map((phrase) => renderReviewPhraseCard(phrase)).join("")}
+      </div>
+      <button
+        class="button button--secondary button--full"
+        type="button"
+        data-action="toggle-review-extra"
+        aria-expanded="false"
+        aria-controls="review-extra-phrases"
+      >Xem thêm ${Math.max(0, review.phrases.length - 5)} cụm từ</button>
+      <div class="phrase-list review-phrase-list" id="review-extra-phrases" hidden>
+        ${review.phrases.slice(5).map((phrase) => renderReviewPhraseCard(phrase)).join("")}
+      </div>`;
+  }
+
+  if (step === 2) {
+    const selected = reviewAnswers.build || [];
+    return `
+      <p class="eyebrow">Chuẩn bị ý</p>
+      <h1>Xây dựng bài giới thiệu của bạn</h1>
+      <p class="lead">Chọn ít nhất bốn ý. Bạn chỉ cần nghĩ từ khóa, không cần viết toàn bộ bài nói.</p>
+      <div class="review-build-grid">
+        ${review.buildIdeas.map((idea) => `
+          <label class="review-build-card">
+            <input
+              type="checkbox"
+              value="${escapeHtml(idea.id)}"
+              data-review-check="build"
+              data-review-id="${escapeHtml(review.id)}"
+              ${selected.includes(idea.id) ? "checked" : ""}
+            >
+            <span>
+              <strong>${escapeHtml(idea.label)}</strong>
+              <small lang="en">${escapeHtml(idea.starter)}</small>
+            </span>
+          </label>
+        `).join("")}
+      </div>
+      <div class="support-content">
+        <p class="eyebrow">Từ nối có thể dùng</p>
+        <span class="pill" lang="en">and</span>
+        <span class="pill" lang="en">also</span>
+        <span class="pill" lang="en">because</span>
+        <span class="pill" lang="en">recently</span>
+      </div>`;
+  }
+
+  if (step === 3) {
+    return `
+      <p class="eyebrow">Đến lượt bạn</p>
+      <h1>Giới thiệu bản thân trong một phút</h1>
+      <p class="lead">Bạn có thể nhìn từ khóa và dừng lại để suy nghĩ.</p>
+      <div class="english-prompt" lang="en">Tell me about yourself.</div>
+      ${renderTimer(60)}
+      ${renderHint(review.speakingSupport.starters)}
+      <div class="notice">
+        <span class="notice__icon" aria-hidden="true">✓</span>
+        <span>Không ghi âm và không chấm điểm. Mục tiêu là kết nối được các ý.</span>
+      </div>`;
+  }
+
+  if (step === 4) {
+    return `
+      <p class="eyebrow">Giữ cuộc trò chuyện tiếp tục</p>
+      <h1>Nếu muốn nói thêm hoặc chưa nghe rõ</h1>
+      <p class="lead">Chọn một câu để đọc thành tiếng.</p>
+      <div class="conversation-grid">
+        ${review.conversationPhrases.map((item) => `
+          <article class="conversation-card">
+            <small>${escapeHtml(item.label)}</small>
+            <p lang="en">${escapeHtml(item.phrase)}</p>
+          </article>
+        `).join("")}
+      </div>`;
+  }
+
+  if (step === 5) {
+    const selected = reviewAnswers.reflection || [];
+    return `
+      <p class="eyebrow">Nhìn lại</p>
+      <h1>Điều nào đúng với bạn?</h1>
+      <p class="lead">Chọn những điều bạn vừa làm được hoặc vẫn muốn luyện thêm.</p>
+      <div class="lesson-checklist">
+        ${review.reflectionOptions.map((option) => `
+          <label>
+            <input
+              type="checkbox"
+              value="${escapeHtml(option.id)}"
+              data-review-check="reflection"
+              data-review-id="${escapeHtml(review.id)}"
+              ${selected.includes(option.id) ? "checked" : ""}
+            >
+            <span>${escapeHtml(option.label)}</span>
+          </label>
+        `).join("")}
+      </div>`;
+  }
+
+  return `
+    <div class="celebration" aria-hidden="true">↻</div>
+    <p class="eyebrow">Hoàn thành phần ôn tập</p>
+    <h1>Bạn đã ôn lại Bài 1!</h1>
+    <p class="lead">
+      Bạn đã ôn cách giới thiệu công việc, sở thích, điều đang học và mục tiêu
+      của mình. Hãy chọn một cụm từ để dùng trong cuộc trò chuyện tiếp theo.
+    </p>
+    <section class="full-example" aria-labelledby="full-example-title">
+      <p class="eyebrow">Bài mẫu cuối phần ôn tập</p>
+      <h2 id="full-example-title">${escapeHtml(review.fullExample.title)}</h2>
+      <p>${escapeHtml(review.fullExample.description)}</p>
+      <div class="full-example__speech" lang="en">
+        ${review.fullExample.sentences.map((sentence) => `<p>${escapeHtml(sentence)}</p>`).join("")}
+      </div>
+      <div class="notice">
+        <span class="notice__icon" aria-hidden="true">✦</span>
+        <span>${escapeHtml(review.fullExample.tip)}</span>
+      </div>
+    </section>
+    <div class="button-row">
+      <button class="button button--primary" type="button" data-action="restart-review" data-id="${escapeHtml(review.id)}">
+        Thử nói lại
+      </button>
+      <a class="button button--secondary" href="#/practice">Luyện tập khác</a>
+      <a class="button button--secondary" href="#/">Về Trang chủ</a>
+    </div>`;
+}
+
+function renderReviewPhraseCard(phrase) {
+  const favorite = state.phrases.favorites.includes(phrase.id);
+  const confidence = state.phrases.confidence[phrase.id] || "new";
+  const panelId = `review-meaning-${phrase.id}`;
+  return `
+    <article class="phrase-card review-phrase-card">
+      <span class="phrase-category">${escapeHtml(phrase.category)}</span>
+      <h2 lang="en">${escapeHtml(phrase.phrase)}</h2>
+      <button
+        class="favorite-button"
+        type="button"
+        data-action="toggle-favorite"
+        data-id="${escapeHtml(phrase.id)}"
+        aria-label="${favorite ? "Bỏ lưu" : "Lưu"} cụm từ ${escapeHtml(phrase.phrase)}"
+        aria-pressed="${favorite}"
+      >★</button>
+      <button
+        class="support-toggle review-meaning-toggle"
+        type="button"
+        data-action="toggle-review-meaning"
+        aria-expanded="false"
+        aria-controls="${panelId}"
+      >Hiện nghĩa</button>
+      <div class="review-meaning" id="${panelId}" hidden>
+        <p>${escapeHtml(phrase.meaningVi)}</p>
+        <p lang="en"><strong>${escapeHtml(phrase.example)}</strong></p>
+        <small>${escapeHtml(phrase.practicePromptVi)}</small>
+      </div>
+      <fieldset class="confidence-control">
+        <legend>Bạn cảm thấy thế nào?</legend>
+        ${[
+          ["new", "Mới gặp"],
+          ["practising", "Đang luyện"],
+          ["confident", "Khá tự tin"]
+        ].map(([value, label]) => `
+          <button
+            type="button"
+            data-action="set-review-confidence"
+            data-id="${escapeHtml(phrase.id)}"
+            data-value="${value}"
+            aria-pressed="${confidence === value}"
+          >${label}</button>
+        `).join("")}
+      </fieldset>
+    </article>`;
+}
+
+function renderReviewActions(review, step, totalSteps) {
+  if (step === totalSteps - 1) return "";
+  return `
+    <div class="activity-actions">
+      <button
+        class="button button--secondary"
+        type="button"
+        data-action="previous-review"
+        data-id="${escapeHtml(review.id)}"
+        ${step === 0 ? "disabled" : ""}
+      >Quay lại</button>
+      <button
+        class="button button--primary"
+        type="button"
+        data-action="next-review"
+        data-id="${escapeHtml(review.id)}"
+      >${step === totalSteps - 2 ? "Hoàn thành" : "Tiếp tục"} ${iconArrow()}</button>
+    </div>`;
+}
+
 function renderPractice() {
   const promptIndex = Number(sessionStorage.getItem("practicePromptIndex") || 0) % content.practicePrompts.length;
   const prompt = content.practicePrompts[promptIndex];
+  const review = content.reviews.find((item) => item.id === "lesson-001-review");
+  const reviewComplete = state.progress.completedReviewIds.includes("lesson-001-review");
 
   main.innerHTML = `
     <section class="page">
@@ -594,6 +894,15 @@ function renderPractice() {
           <p class="lead">Không lưu câu trả lời, không chấm điểm.</p>
         </div>
       </header>
+      <a class="card session-card review-entry-card" href="#/review/lesson-001-review">
+        <span class="session-card__icon" aria-hidden="true">↻</span>
+        <span>
+          <span class="pill">${reviewComplete ? "Có thể ôn lại" : "Mới"}</span>
+          <h2>${escapeHtml(review.title)}</h2>
+          <p>${escapeHtml(review.duration)} · Cụm từ từ buổi đầu tiên</p>
+        </span>
+        <span class="session-card__arrow" aria-hidden="true">→</span>
+      </a>
       <article class="practice-card">
         <span class="practice-card__number" aria-hidden="true">${promptIndex + 1}</span>
         <h2>${escapeHtml(prompt.vi)}</h2>
@@ -613,11 +922,20 @@ function renderProgress() {
   const completed = state.progress.completedLessonIds.length;
   const favorites = state.phrases.favorites.length;
   const sessions = state.progress.onboardingComplete ? 1 + completed : completed;
+  const lessonOneComplete = state.progress.completedLessonIds.includes("lesson-001");
+  const reviewComplete = state.progress.completedReviewIds.includes("lesson-001-review");
   const nextText = !state.progress.onboardingComplete
     ? "Hoàn thành Buổi bắt đầu để chọn cách học phù hợp."
     : completed === 0
       ? "Thử Bài 1 và giới thiệu bản thân bằng bốn ý."
-      : "Dùng lại một cụm từ yêu thích trong cuộc trò chuyện tiếp theo.";
+      : !reviewComplete
+        ? "Ôn lại cụm từ từ Bài 1 và thử giới thiệu bản thân một lần nữa."
+        : "Dùng lại một cụm từ yêu thích trong cuộc trò chuyện tiếp theo.";
+  const nextHref = !state.progress.onboardingComplete
+    ? "#/onboarding"
+    : lessonOneComplete && !reviewComplete
+      ? "#/review/lesson-001-review"
+      : "#/lesson/lesson-001";
 
   main.innerHTML = `
     <section class="page">
@@ -634,7 +952,7 @@ function renderProgress() {
       <section class="progress-panel">
         <p class="eyebrow">Bước tiếp theo</p>
         <h2>${escapeHtml(nextText)}</h2>
-        <a class="button button--primary" href="${state.progress.onboardingComplete ? "#/lesson/lesson-001" : "#/onboarding"}">
+        <a class="button button--primary" href="${nextHref}">
           Tiếp tục ${iconArrow()}
         </a>
       </section>
@@ -748,10 +1066,24 @@ function handleAction(action, element) {
     resetTimer(Number(element.dataset.seconds));
   } else if (action === "toggle-favorite") {
     toggleFavorite(element);
+  } else if (action === "toggle-review-meaning") {
+    toggleReviewMeaning(element);
+  } else if (action === "toggle-review-extra") {
+    toggleReviewExtra(element);
+  } else if (action === "set-review-confidence") {
+    setReviewConfidence(element);
   } else if (action === "next-lesson") {
     moveLesson(element.dataset.id, 1);
   } else if (action === "previous-lesson") {
     moveLesson(element.dataset.id, -1);
+  } else if (action === "next-review") {
+    moveReview(element.dataset.id, 1);
+  } else if (action === "previous-review") {
+    moveReview(element.dataset.id, -1);
+  } else if (action === "restart-review") {
+    state.progress.reviewSteps[element.dataset.id] = 2;
+    saveState();
+    renderReview(element.dataset.id);
   } else if (action === "next-practice") {
     const current = Number(sessionStorage.getItem("practicePromptIndex") || 0);
     sessionStorage.setItem("practicePromptIndex", String((current + 1) % content.practicePrompts.length));
@@ -787,6 +1119,16 @@ function saveOnboardingAnswer(field, value) {
   saveState();
 }
 
+function handleReviewCheck(input) {
+  const reviewId = input.dataset.reviewId;
+  const group = input.dataset.reviewCheck;
+  const selector = `[data-review-check="${cssEscape(group)}"][data-review-id="${cssEscape(reviewId)}"]:checked`;
+  const selected = [...main.querySelectorAll(selector)].map((item) => item.value);
+  const current = state.answers.reviews[reviewId] || {};
+  state.answers.reviews[reviewId] = { ...current, [group]: selected };
+  saveState("Đã lưu lựa chọn.");
+}
+
 function moveLesson(id, direction) {
   const current = state.progress.lessonSteps[id] || 0;
   const next = clamp(current + direction, 0, 5);
@@ -799,6 +1141,19 @@ function moveLesson(id, direction) {
   renderLesson(id);
 }
 
+function moveReview(id, direction) {
+  const totalSteps = 7;
+  const current = state.progress.reviewSteps[id] || 0;
+  const next = clamp(current + direction, 0, totalSteps - 1);
+  state.progress.reviewSteps[id] = next;
+  if (next === totalSteps - 1 && !state.progress.completedReviewIds.includes(id)) {
+    state.progress.completedReviewIds.push(id);
+    announce("Bạn đã hoàn thành phần ôn tập Bài 1.");
+  }
+  saveState();
+  renderReview(id);
+}
+
 function toggleFavorite(button) {
   const id = button.dataset.id;
   const exists = state.phrases.favorites.includes(id);
@@ -808,6 +1163,33 @@ function toggleFavorite(button) {
   saveState(exists ? "Đã bỏ lưu cụm từ." : "Đã lưu cụm từ.");
   button.setAttribute("aria-pressed", String(!exists));
   button.setAttribute("aria-label", `${exists ? "Lưu" : "Bỏ lưu"} cụm từ`);
+}
+
+function toggleReviewMeaning(button) {
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  if (!panel) return;
+  const willOpen = panel.hidden;
+  panel.hidden = !willOpen;
+  button.setAttribute("aria-expanded", String(willOpen));
+  button.textContent = willOpen ? "Ẩn nghĩa" : "Hiện nghĩa";
+}
+
+function toggleReviewExtra(button) {
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  if (!panel) return;
+  const willOpen = panel.hidden;
+  panel.hidden = !willOpen;
+  button.setAttribute("aria-expanded", String(willOpen));
+  button.textContent = willOpen ? "Ẩn các cụm từ bổ sung" : "Xem thêm 3 cụm từ";
+}
+
+function setReviewConfidence(button) {
+  const phraseId = button.dataset.id;
+  state.phrases.confidence[phraseId] = button.dataset.value;
+  button.closest(".confidence-control")?.querySelectorAll("button").forEach((item) => {
+    item.setAttribute("aria-pressed", String(item === button));
+  });
+  saveState("Đã lưu mức độ tự tin.");
 }
 
 function updateSupportTab(button) {
@@ -935,7 +1317,8 @@ function mergeState(saved) {
     answers: {
       ...defaultState.answers,
       ...saved.answers,
-      onboarding: { ...defaultState.answers.onboarding, ...saved.answers?.onboarding }
+      onboarding: { ...defaultState.answers.onboarding, ...saved.answers?.onboarding },
+      reviews: { ...defaultState.answers.reviews, ...saved.answers?.reviews }
     },
     phrases: { ...defaultState.phrases, ...saved.phrases },
     schemaVersion: SCHEMA_VERSION
